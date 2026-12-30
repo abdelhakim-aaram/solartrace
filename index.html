@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1c23">
+<title>SolarTrace Pro · Diagnostic du pompage solaire</title>
+<meta name="description" content="Suivez la puissance électrique du départ de la ligne à la pompe. Testez le diagnostic SolarTrace Pro sur une installation solaire simulée.">
+<link rel="icon" href="sun.svg"><link rel="preload" href="ferme.webp" as="image">
+<link rel="stylesheet" href="style.css"><script src="app.js" defer></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
+<symbol id="box" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="4.3" ry="9.6"/><path d="M2.5 12h19"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6.5 4.8q0-2 1.8-1l12 7.2q1.5 1 0 2l-12 7.2q-1.8 1-1.8-1z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="loc" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+<symbol id="wave" viewBox="0 0 24 24"><path d="M1 12h5l3-9 6 18 3-9h5"/></symbol>
+<symbol id="panel" viewBox="0 0 24 24"><path d="M5 4h14l3 12H2zm5 0L9 16m5-12 1 12M4 10h16m-8 6v4m-4 0h8"/></symbol>
+<symbol id="pump" viewBox="0 0 24 24"><path d="M7 17a6 6 0 1 0 0-12H2v3h4M7 17H2v-3h3m8-6h5V3h4v9h-9M6 17l-1 3h11l-2-4"/><circle cx="7.5" cy="11" r="2"/></symbol>
+<symbol id="bolt" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-12h-7z"/></symbol>
+<symbol id="alert" viewBox="0 0 24 24"><path d="M10.4 4.5q1.6-3 3.2 0l8 14q1 2-1.5 2H3.9q-2.5 0-1.5-2zM12 9v4.6m0 3.5v.1"/></symbol>
+<symbol id="done" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m7.5 12 3 3 6-6"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+</svg>
+<main>
+<section class="hero" id="projet">
+<div class="photo" aria-hidden="true"></div>
+<header class="wrap">
+<a class="logo" href="#projet" dir="ltr"><img src="sun.svg" alt="">SolarTrace <b>PRO</b></a>
+<nav id="navigation"><a href="#projet" data-t="project"></a><a href="#diagnostic" data-t="diagnostic"></a><a href="#faq" data-t="faq"></a><button class="open nav3d" data-t="sim"></button></nav>
+<div class="utilities">
+<div class="lang">
+<button id="choose" aria-controls="languages" aria-expanded="false"><svg><use href="#globe"/></svg><span id="code">FR</span><svg class="mini"><use href="#down"/></svg></button>
+<div hidden id="languages"><button lang="fr" data-lang="fr">Français</button><button lang="en" data-lang="en">English</button><button lang="ar" data-lang="ar">العربية</button></div>
+</div>
+<button class="sim open"><svg><use href="#box"/></svg><span data-t="sim"></span></button>
+<button id="toggle" aria-expanded="false" aria-controls="navigation" aria-label="Menu"><svg><use href="#menu"/></svg></button>
+</div>
+</header>
+<div class="wrap copy">
+<div class="kicker"><i></i><span data-t="tag"></span></div>
+<h1><span data-t="h1"></span><br><span data-t="h2"></span> <em data-t="h3"></em></h1>
+<p data-t="intro"></p>
+<a class="cta" href="#diagnostic"><svg><use href="#play"/></svg><span data-t="cta"></span></a>
+</div>
+<div class="markers" aria-hidden="true">
+<div class="mark panel"><i></i><div><svg><use href="#panel"/></svg><span><small data-t="start"></small><b dir="ltr">30 W</b></span></div></div>
+<div class="mark pump"><i></i><div><svg><use href="#pump"/></svg><span><small data-t="end"></small><b dir="ltr">24 W</b></span></div></div>
+</div>
+<div class="wrap meta"><span><svg><use href="#loc"/></svg><span data-t="region"></span></span><span><svg><use href="#wave"/></svg><span data-t="simulated"></span></span></div>
+</section>
+<section class="wrap test" id="diagnostic">
+<div class="kicker"><i></i><span data-t="interactive"></span></div>
+<div class="testbar"><h2 data-t="test"></h2>
+<div class="switches" role="group">
+<button data-mode="normal"><svg><use href="#wave"/></svg><span data-t="normal"></span></button>
+<button data-mode="fault"><svg><use href="#alert"/></svg><span data-t="fault"></span></button>
+<button data-mode="fixed"><svg><use href="#done"/></svg><span data-t="fixed"></span></button>
+</div></div>
+<div class="bench" aria-live="polite">
+<div class="circuit" dir="ltr">
+<div class="point"><strong>30 W</strong><div><svg><use href="#panel"/></svg></div><span data-t="start"></span></div>
+<div class="line"></div>
+<div class="point"><strong id="mid"></strong><div><svg><use href="#bolt"/></svg></div><span data-t="middle"></span></div>
+<div class="line end"><svg><use href="#alert"/></svg></div>
+<div class="point"><strong id="out"></strong><div><svg><use href="#pump"/></svg></div><span data-t="end"></span></div>
+</div>
+<div class="result"><div><svg><use id="status" href="#alert"/></svg><h3 id="verdict"></h3></div><p id="explain"></p></div>
+</div>
+<div class="simfoot"><p data-t="note"></p><button class="open"><svg><use href="#box"/></svg><span data-t="full"></span></button></div>
+</section>
+<section id="faq"><div class="wrap questions">
+<h2 data-t="answers"></h2><div>
+<details><summary data-t="q1"></summary><p data-t="a1"></p></details>
+<details><summary data-t="q2"></summary><p data-t="a2"></p></details>
+</div></div></section>
+</main>
+<footer><div class="wrap"><a class="logo" href="#projet" dir="ltr"><img src="sun.svg" alt="">SolarTrace <b>PRO</b></a><span data-t="foot"></span></div></footer>
+<dialog aria-labelledby="simTitle" id="full">
+<div class="modalbar"><strong id="simTitle" data-t="sim"></strong><span data-t="guide"></span><button id="close"><svg><use href="#cross"/></svg></button></div>
+<div id="frame"></div>
+</dialog>
+</body></html>
